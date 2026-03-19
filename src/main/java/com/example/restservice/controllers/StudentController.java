@@ -23,32 +23,32 @@ public class StudentController {
     }
 
     @GetMapping("/welcome")
-    public ResponseEntity<String> welcome(@RequestParam String name){
-        return  new ResponseEntity<>("Welcome "+name,HttpStatus.OK);
+    public String welcome(@RequestParam String name){
+        return "welcome "+name;
     }
 
     @PostMapping("/students")
-    public ResponseEntity<List<Student>> students(@RequestParam List<Student> students){
+    public List<Student> students(@RequestParam List<Student> students){
         for (Student student : students){
             if (!this.students.contains(student)){
                 this.students.add(student);
             }
         }
-        return new ResponseEntity<>(this.students, HttpStatus.CREATED);
+        return this.students;
     }
 
     @GetMapping("/students")
-    public ResponseEntity<List<Student>> students(@RequestHeader("Accept") String accept){
+    public List<Student> students(@RequestHeader("Accept") String accept){
         try {
             List<MediaType> mediaTypes = MediaType.parseMediaTypes(accept);
             for(MediaType mediaType : mediaTypes){
                 if (mediaType.getType().equals("text/plain")){
-                    return new ResponseEntity<>(this.students, HttpStatus.OK);
+                    return this.students;
                 }
             }
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         } catch (Exception e){
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            throw new RuntimeException("Format unsupported");
         }
     }
 }

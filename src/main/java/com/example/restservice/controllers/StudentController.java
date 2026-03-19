@@ -46,7 +46,7 @@ public class StudentController {
                     return this.students;
                 }
             }
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+            throw new Exception();
         } catch (Exception e){
             throw new RuntimeException("Format unsupported");
         }

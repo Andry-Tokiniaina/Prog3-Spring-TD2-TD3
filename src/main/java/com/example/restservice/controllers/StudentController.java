@@ -25,7 +25,7 @@ public class StudentController {
     }
 
     @PostMapping("/students")
-    public List<Student> students(@RequestParam List<Student> students){
+    public List<Student> students(@RequestBody List<Student> students){
         for (Student student : students){
             if (!this.students.contains(student)){
                 this.students.add(student);

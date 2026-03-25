@@ -1,5 +1,11 @@
 package com.example.restservice.beans;
 
+
+import lombok.Builder;
+import lombok.Data;
+
+@Builder
+@Data
 public class Student {
     private String id;
     private String firstName;

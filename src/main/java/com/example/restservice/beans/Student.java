@@ -3,9 +3,10 @@ package com.example.restservice.beans;
 
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Builder
 @Data
+@NoArgsConstructor
 public class Student {
     private String id;
     private String firstName;

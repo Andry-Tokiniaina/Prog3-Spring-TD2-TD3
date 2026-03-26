@@ -5,11 +5,9 @@ import com.example.restservice.services.StudentService;
 import com.example.restservice.validator.StudentValidator;
 import com.example.restservice.exception.ValidationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -30,7 +28,7 @@ public class StudentController {
         return ResponseEntity.status(200).body("Welcome "+name);
     }
 
-    @PostMapping
+    @PostMapping("/students")
     public ResponseEntity<List<Student>> saveStudents(@RequestBody List<Student> students) {
         try {
             for (Student student : students) {
@@ -45,7 +43,7 @@ public class StudentController {
         }
     }
 
-    @GetMapping
+    @GetMapping("/students")
     public ResponseEntity<List<Student>> getStudents(@RequestHeader("Accept") String accept) {
         try {
             studentValidator.getValidate(accept);

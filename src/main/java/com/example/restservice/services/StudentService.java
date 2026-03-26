@@ -1,15 +1,16 @@
 package com.example.restservice.services;
 
 import com.example.restservice.beans.Student;
-import com.example.restservice.validator.StudentValidator;
+import lombok.Getter;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 @Service
 public class StudentService {
-    private List<Student> students;
+    private final List<Student> students;
 
     public StudentService() {
         students = new ArrayList<>();
@@ -24,7 +25,4 @@ public class StudentService {
         return students;
     }
 
-    public List<Student> getStudents() {
-        return students;
-    }
 }

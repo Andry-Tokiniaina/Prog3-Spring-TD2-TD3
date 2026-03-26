@@ -12,6 +12,12 @@ public class StudentValidator {
         if (student.getId() == null || student.getId().isEmpty()){
             throw new ValidationException("Student id is empty");
         }
+        if (student.getFirstName() == null || student.getFirstName().isEmpty()){
+            throw new ValidationException("First name is empty");
+        }
+        if (student.getLastName() == null || student.getLastName().isEmpty()){
+            throw new ValidationException("Last name is empty");
+        }
     }
     public void getValidate(String acceptHeader){
         if (acceptHeader == null || acceptHeader.isEmpty()){
